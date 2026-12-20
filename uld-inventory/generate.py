@@ -17,7 +17,11 @@ NEW = """13066? 12264 13039 13630 43260 41999 43531 12836 40558 14900 45062 1462
 NEW = [x.rstrip("?") if x.endswith("?") and x.count("?")==1 and len(x)==6 else x for x in NEW]
 PMC = sorted(set(NEW + ["15084","12649","14626","14386","13475","14563","14882","13926","12806","13075","14139","45050","13516","12560","14407",
  "15461","13394","15178","43223","43159","15066","43706","15144","14447","15262","41662","14494","15338","14609","45080","15020","13478","14445","14481","13969","14995"]))
-print(len(PMC), "PMC")
+UNREAD = [p for p in PMC if "?" in p] + ["12?5?"] + ["x"]*5   # partial labels + fully unreadable pallets
+PMC = [p for p in PMC if "?" not in p]
+NBLANK = len(UNREAD)
+PMC = PMC + [""]*NBLANK
+print(len(PMC)-NBLANK, "readable PMC +", NBLANK, "blank")
 TOP = 15          # data rows under the top header
 SUB = TOP + 1     # row index of second header (PYB/QKE/ALF/PGA)
 TOTAL = 31        # total body rows after the top header
@@ -51,7 +55,7 @@ N = len(chunks)
 pages = []
 for i, ch in enumerate(chunks):
     rows = page(ch, D if i == 0 else EMPTY)
-    note = f'<div class="pg">Page {i+1} of {N}' + (f' &middot; PMC total: {len(PMC)}' if i == 0 else ' &middot; PMC continued') + '</div>'
+    note = f'<div class="pg">Page {i+1} of {N}' + (f' &middot; PMC total: {len(PMC)} ({NBLANK} blank rows on page {N} to write in)' if i == 0 else ' &middot; PMC continued') + '</div>'
     pages.append(f'''<div class="sheet"><h1><u>QF ULD INVENTORY</u>&nbsp;&nbsp;&nbsp;TIME / DATE: <span class="line">10:25 CST &nbsp;20 DEC 2026</span><span class="nm">NAME: <span class="line">RICHARD JACKSON</span></span></h1>
 <table><tr><th>PMC</th><th>PMC</th><th>PAG</th><th>PAG</th><th>AKE</th><th>PLA</th><th>PKC</th></tr>{rows}</table>{note}</div>''')
 html = f"""<!DOCTYPE html>
