@@ -52,7 +52,7 @@ pages = []
 for i, ch in enumerate(chunks):
     rows = page(ch, D if i == 0 else EMPTY)
     note = f'<div class="pg">Page {i+1} of {N}' + (f' &middot; PMC total: {len(PMC)}' if i == 0 else ' &middot; PMC continued') + '</div>'
-    pages.append(f'''<div class="sheet"><h1><u>QF ULD INVENTORY</u>&nbsp;&nbsp;&nbsp;TIME / DATE: <span class="line"></span></h1>
+    pages.append(f'''<div class="sheet"><h1><u>QF ULD INVENTORY</u>&nbsp;&nbsp;&nbsp;TIME / DATE: <span class="line">10:25 CST &nbsp;20 DEC 2026</span><span class="nm">NAME: <span class="line">RICHARD JACKSON</span></span></h1>
 <table><tr><th>PMC</th><th>PMC</th><th>PAG</th><th>PAG</th><th>AKE</th><th>PLA</th><th>PKC</th></tr>{rows}</table>{note}</div>''')
 html = f"""<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><title>QF ULD Inventory</title>
@@ -61,9 +61,10 @@ html = f"""<!DOCTYPE html>
 * {{ box-sizing: border-box; }}
 body {{ font-family: Arial, Helvetica, sans-serif; margin: 0; color: #000; }}
 .sheet {{ width: 7.5in; margin: 0 auto; }}
-h1 {{ font-size: 16pt; font-weight: bold; margin: 0.15in 0 0.12in 0.35in; }}
+h1 {{ font-size: 16pt; font-weight: bold; margin: 0.15in 0 0.12in 0; font-size: 12pt; white-space: nowrap; }}
+h1 .nm {{ margin-left: 10px; }}
 h1 u {{ text-underline-offset: 3px; }}
-h1 .line {{ display: inline-block; width: 2.6in; border-bottom: 1.5px solid #000; }}
+h1 .line {{ display: inline-block; padding: 0 6px; font-family: "Courier New", monospace; font-size: 11pt; border-bottom: 1.5px solid #000; }}
 table {{ width: 100%; border-collapse: collapse; table-layout: fixed; }}
 th, td {{ border: 1.5px solid #000; height: 0.285in; text-align: center; font-size: 11pt; padding: 0; }}
 th, td.h {{ font-weight: bold; font-size: 12pt; }}
